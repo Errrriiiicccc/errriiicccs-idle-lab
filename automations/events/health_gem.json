@@ -1,6 +1,6 @@
 {
   "id": "health_gem",
-  "title": "Health+Gem",
+  "title": "Health+Regen+Gem",
   "version": 1,
   "enabled": false,
   "priority": 50,
@@ -9,22 +9,29 @@
     "every_ms": 60000
   },
   "kind": "automation",
-  "description": "Authored via Atom Create (Molecule Lab).",
-  "notes": "enabled:false by default \u2014 Run selected once from Molecule Lab Atom tab.",
+  "description": "LOL H routine: buy Health, then Health Regen, then claim diamonds.",
+  "notes": "enabled:false by default — Run selected once from Molecule Lab Atom tab. H on Tower_main_gameplay toggles this atom.",
   "actions": [
     {
       "type": "click",
       "nx": 0.35353535353535354,
       "ny": 0.7041707080504365,
       "mode": "single",
-      "description": "Normalized click (Atom Create)."
+      "description": "Buy Health (Defense page-1, left card)."
+    },
+    {
+      "type": "click",
+      "nx": 0.7535353535353535,
+      "ny": 0.7041707080504365,
+      "mode": "single",
+      "description": "Buy Health Regen (Defense page-1, right card; same row as Health, +buy_grid col_dx)."
     },
     {
       "type": "click",
       "nx": 0.10437710437710437,
       "ny": 0.49757516973811833,
       "mode": "single",
-      "description": "Normalized click (Atom Create)."
+      "description": "Claim diamonds."
     }
   ]
 }

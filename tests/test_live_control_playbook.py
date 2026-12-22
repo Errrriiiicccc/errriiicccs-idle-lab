@@ -55,6 +55,7 @@ class LiveControlPlaybookTests(unittest.TestCase):
         self.assertEqual(by_action["routine_health_damage_claim"].steps[0], "tab_defense")
         self.assertAlmostEqual(by_action["routine_health_damage_claim"].nx, 0.08, places=2)
         self.assertEqual(by_action["routine_health_gem"].event, "health_gem")
+        self.assertEqual(by_action["routine_health_gem"].label, "Health+Regen+Gem")
         self.assertEqual(by_action["routine_health_gem"].steps, ())
         self.assertAlmostEqual(by_action["routine_health_gem"].nx, 0.08, places=2)
         self.assertAlmostEqual(float(pb.chrome.get("claim_badge_nx") or 0), 0.20, places=2)
@@ -84,6 +85,24 @@ class LiveControlPlaybookTests(unittest.TestCase):
         pb = load_playbook(shim)
         self.assertIsNotNone(pb.object_map)
         self.assertEqual(pb.buy_slots("defense")[0].label, "Health")
+        self.assertEqual(pb.buy_slots("defense")[1].label, "Health Regen")
+
+    def test_health_gem_atom_buys_health_then_regen_then_claim(self) -> None:
+        import json
+
+        path = project_root() / "automations" / "events" / "health_gem.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(data.get("id"), "health_gem")
+        clicks = [step for step in data.get("actions") or [] if step.get("type") == "click"]
+        self.assertEqual(len(clicks), 3)
+        health, regen, gem = clicks
+        self.assertAlmostEqual(float(health["nx"]), 0.35353535353535354)
+        self.assertAlmostEqual(float(health["ny"]), 0.7041707080504365)
+        self.assertAlmostEqual(float(regen["nx"]), 0.7535353535353535)
+        self.assertAlmostEqual(float(regen["ny"]), float(health["ny"]))
+        self.assertGreater(float(regen["nx"]), float(health["nx"]))
+        self.assertAlmostEqual(float(gem["nx"]), 0.10437710437710437)
+        self.assertAlmostEqual(float(gem["ny"]), 0.49757516973811833)
 
     def test_handle_token_ignored_when_inactive(self) -> None:
         root = MagicMock()
