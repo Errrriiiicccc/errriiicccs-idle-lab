@@ -871,11 +871,11 @@
     {
       "id": "routine.health_gem",
       "kind": "button",
-      "label": "Health+Gem",
+      "label": "Health+Regen+Gem",
       "hit": { "nx": 0.08, "ny": 0.48 },
       "icon": "♥◆",
       "hotkey_action": "routine_health_gem",
-      "notes": "Left-rail toggle — runs automations/events/health_gem.json (authored clicks). Press H again to stop.",
+      "notes": "Left-rail toggle — runs automations/events/health_gem.json (Health, Health Regen, diamonds). Press H again to stop.",
       "effects": {
         "world": [{ "type": "run_event", "event": "health_gem" }]
       }
